@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pricing & Course Packages - Bridge Academy{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                <i class="fas fa-tags me-3"></i>Course Pricing & Packages
+            </h1>
+            <p class="lead text-muted">
+                Choose the perfect learning path for your career goals. 
+                We offer flexible pricing options to fit every budget.
+            </p>
+        </div>
+    </div>
+
+    <!-- Pricing Tiers -->
+    <div class="row mb-5">
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card pricing-card h-100 border-0 shadow-lg">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0">
+                        <i class="fas fa-seedling me-2"></i>Starter
+                    </h3>
+                </div>
+                <div class="card-body text-center p-4">
+                    <div class="pricing-price mb-4">
+                        <span class="display-4 fw-bold text-primary">Free</span>
+                        <p class="text-muted">Perfect for beginners</p>
+                    </div>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Access to 5 free courses
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Basic course materials
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Community forum access
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Email support
+                        </li>
+                    </ul>
+                    <a href="{% url 'courses:courses_list' %}" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-rocket me-2"></i>Get Started Free
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card pricing-card h-100 border-0 shadow-lg border-primary" style="border-width: 3px !important;">
+                <div class="card-header bg-warning text-white text-center py-4 position-relative">
+                    <span class="badge bg-danger position-absolute top-0 start-50 translate-middle-x">Most Popular</span>
+                    <h3 class="mb-0">
+                        <i class="fas fa-star me-2"></i>Professional
+                    </h3>
+                </div>
+                <div class="card-body text-center p-4">
+                    <div class="pricing-price mb-4">
+                        <span class="display-4 fw-bold text-warning">$29</span>
+                        <span class="text-muted">/month</span>
+                        <p class="text-muted">Best value for professionals</p>
+                    </div>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Access to all courses
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Premium course materials
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Priority support
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Course certificates
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Progress tracking
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Mobile app access
+                        </li>
+                    </ul>
+                    <a href="{% url 'account_signup' %}" class="btn btn-warning btn-lg w-100">
+                        <i class="fas fa-crown me-2"></i>Start Professional Plan
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card pricing-card h-100 border-0 shadow-lg">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <h3 class="mb-0">
+                        <i class="fas fa-gem me-2"></i>Enterprise
+                    </h3>
+                </div>
+                <div class="card-body text-center p-4">
+                    <div class="pricing-price mb-4">
+                        <span class="display-4 fw-bold text-success">$99</span>
+                        <span class="text-muted">/month</span>
+                        <p class="text-muted">For teams and organizations</p>
+                    </div>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Everything in Professional
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Team management
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Custom learning paths
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Analytics dashboard
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>API access
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-check text-success me-2"></i>Dedicated support
+                        </li>
+                    </ul>
+                    <a href="{% url 'core:contact' %}" class="btn btn-success btn-lg w-100">
+                        <i class="fas fa-phone me-2"></i>Contact Sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Categories Section -->
+    {% if categories %}
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-th-large me-2 text-primary"></i>Browse Courses by Category
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        {% for category in categories %}
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card category-card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <div class="category-icon mb-3">
+                                        {% if category.icon %}
+                                            <i class="{{ category.icon }} fa-3x text-primary"></i>
+                                        {% else %}
+                                            <i class="fas fa-folder fa-3x text-primary"></i>
+                                        {% endif %}
+                                    </div>
+                                    <h5 class="card-title">{{ category.name }}</h5>
+                                    <p class="card-text text-muted">{{ category.description|truncatewords:20 }}</p>
+                                    
+                                    {% for cat, course_list in courses_by_category.items %}
+                                        {% if cat == category %}
+                                        <div class="mb-3">
+                                            <small class="text-muted">
+                                                {{ course_list|length }} courses available
+                                            </small>
+                                        </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                    
+                                    <a href="{% url 'courses:courses_list' %}?category={{ category.slug }}" class="btn btn-outline-primary">
+                                        <i class="fas fa-arrow-right me-2"></i>View Courses
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- FAQ Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-question-circle me-2 text-primary"></i>Frequently Asked Questions
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="pricingFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                    Can I cancel my subscription at any time?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    Yes, you can cancel your subscription at any time. Your access will continue until the end of your current billing period.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                    Do you offer refunds?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    We offer a 30-day money-back guarantee for all paid plans. If you're not satisfied, contact our support team.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                    Can I switch between plans?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    Yes, you can upgrade or downgrade your plan at any time. Changes will take effect at the start of your next billing cycle.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <div class="card bg-gradient-primary text-white">
+                <div class="card-body py-5">
+                    <h2 class="display-5 fw-bold mb-4">Ready to Start Learning?</h2>
+                    <p class="lead mb-4">Join thousands of students who have already transformed their careers with Bridge Academy</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="{% url 'account_signup' %}" class="btn btn-warning btn-lg px-5">
+                            <i class="fas fa-user-plus me-2"></i>Get Started Today
+                        </a>
+                        <a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-lg px-5">
+                            <i class="fas fa-envelope me-2"></i>Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.pricing-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+}
+
+.category-card {
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-primary-dark) 100%);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+</style>
+{% endblock %}

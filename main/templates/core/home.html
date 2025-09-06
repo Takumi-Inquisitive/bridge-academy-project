@@ -1,0 +1,247 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bridge Academy - Transform Your Future with Online Education{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Transform Your Future with 
+                    <span class="text-warning">Expert-Led</span> Online Education
+                </h1>
+                <p class="lead mb-4">
+                    Join thousands of learners worldwide who have advanced their careers with our comprehensive online courses. 
+                    Learn at your own pace from industry experts.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'courses:courses_list' %}" class="btn btn-warning btn-lg px-4">
+                        <i class="fas fa-play me-2"></i>Explore Courses
+                    </a>
+                    <a href="{% url 'core:about' %}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="row mt-5 pt-4">
+                    <div class="col-4 text-center">
+                        <div class="stat-item">
+                            <h3 class="fw-bold text-warning">{{ total_courses|default:"50" }}+</h3>
+                            <p class="mb-0 text-light">Courses</p>
+                        </div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="stat-item">
+                            <h3 class="fw-bold text-warning">{{ total_students|default:"1000" }}+</h3>
+                            <p class="mb-0 text-light">Students</p>
+                        </div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="stat-item">
+                            <h3 class="fw-bold text-warning">98%</h3>
+                            <p class="mb-0 text-light">Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{% static 'img/hero-education.svg' %}" alt="Online Education" class="img-fluid" style="max-height: 500px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Courses Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-3">Featured Courses</h2>
+                <p class="lead text-muted">Discover our most popular and highly-rated courses</p>
+            </div>
+        </div>
+        
+        {% if featured_courses %}
+        <div class="row g-4">
+            {% for course in featured_courses %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card course-card h-100 shadow-sm border-0">
+                    {% if course.thumbnail %}
+                        <img src="{{ course.thumbnail.url }}" class="card-img-top" alt="{{ course.title }}">
+                    {% else %}
+                        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-book fa-3x text-white"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2">
+                            <span class="badge bg-primary me-2">{{ course.category.name }}</span>
+                            <span class="badge bg-{% if course.difficulty == 'beginner' %}success{% elif course.difficulty == 'intermediate' %}warning{% else %}danger{% endif %}">
+                                {{ course.difficulty|title }}
+                            </span>
+                        </div>
+                        <h5 class="card-title">{{ course.title }}</h5>
+                        <p class="card-text text-muted">{{ course.short_description|default:course.description|truncatewords:20 }}</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>{{ course.duration_hours }} hours
+                                </span>
+                                <span class="text-muted">
+                                    <i class="fas fa-users me-1"></i>{{ course.get_enrollment_count }} students
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                {% if course.is_free %}
+                                    <span class="text-success fw-bold">Free</span>
+                                {% else %}
+                                    <span class="text-primary fw-bold">${{ course.price }}</span>
+                                {% endif %}
+                                <a href="{% url 'courses:course_detail' course.slug %}" class="btn btn-outline-primary btn-sm">
+                                    View Course
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'courses:courses_list' %}" class="btn btn-primary btn-lg px-5">
+                View All Courses
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-book-open fa-3x text-muted mb-3"></i>
+            <h4 class="text-muted">No courses available yet</h4>
+            <p class="text-muted">Check back soon for our exciting course offerings!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-3">Why Choose Bridge Academy?</h2>
+                <p class="lead text-muted">Discover what makes us the preferred choice for online education</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-item p-4">
+                    <div class="feature-icon bg-primary bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Expert Instructors</h5>
+                    <p class="text-muted">Learn from industry professionals with years of real-world experience</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-item p-4">
+                    <div class="feature-icon bg-success bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Flexible Learning</h5>
+                    <p class="text-muted">Study at your own pace, anytime, anywhere with 24/7 access</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-item p-4">
+                    <div class="feature-icon bg-warning bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-certificate fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Certification</h5>
+                    <p class="text-muted">Earn certificates upon completion to showcase your new skills</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="feature-item p-4">
+                    <div class="feature-icon bg-info bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-headset fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">24/7 Support</h5>
+                    <p class="text-muted">Get help whenever you need it with our dedicated support team</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+{% if testimonials %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-3">What Our Students Say</h2>
+                <p class="lead text-muted">Real feedback from our community of learners</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card testimonial-card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= testimonial.rating %}
+                                    <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                    <i class="far fa-star text-muted"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="card-text fst-italic mb-3">"{{ testimonial.content }}"</p>
+                        <div class="d-flex align-items-center justify-content-center">
+                            {% if testimonial.author.profile.profile_picture %}
+                                <img src="{{ testimonial.author.profile.profile_picture.url }}" alt="{{ testimonial.author.username }}" class="rounded-circle me-3" width="50" height="50">
+                            {% else %}
+                                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                            {% endif %}
+                            <div class="text-start">
+                                <h6 class="mb-0 fw-bold">{{ testimonial.author.get_full_name|default:testimonial.author.username }}</h6>
+                                <small class="text-muted">Student</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-4">Ready to Start Your Learning Journey?</h2>
+        <p class="lead mb-4">Join thousands of students who have already transformed their careers with Bridge Academy</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{% url 'account_signup' %}" class="btn btn-warning btn-lg px-5">
+                <i class="fas fa-user-plus me-2"></i>Get Started Today
+            </a>
+            <a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-lg px-5">
+                <i class="fas fa-envelope me-2"></i>Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
