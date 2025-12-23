@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+  <h1 class="mb-4">All Courses</h1>
+  <form method="get" class="mb-4 row g-2">
+    <div class="col-md-3">
+      <select name="category" class="form-select">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if cat.slug == current_category %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="difficulty" class="form-select">
+        <option value="">All Difficulties</option>
+        {% for value, label in difficulties %}
+          <option value="{{ value }}" {% if value == current_difficulty %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <input type="text" name="search" class="form-control" placeholder="Search courses..." value="{{ search_query|default:'' }}">
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+  </form>
+
+  <div class="row">
+    {% for course in courses %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          {% if course.thumbnail %}
+            <img src="{{ course.thumbnail.url }}" class="card-img-top" alt="{{ course.title }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ course.title }}</h5>
+            <p class="card-text text-muted">{{ course.category.name }} | {{ course.get_difficulty_display }}</p>
+            <p class="card-text">{{ course.short_description|default:course.description|truncatechars:100 }}</p>
+            <a href="{{ course.get_absolute_url }}" class="btn btn-outline-primary btn-sm">View Details</a>
+          </div>
+          <div class="card-footer">
+            <small class="text-muted">By {{ course.instructor.get_full_name|default:course.instructor.username }}</small>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No courses found.</p>
+    {% endfor %}
+  </div>
+
+  <div class="mt-4">
+    {% if courses.has_other_pages %}
+      <ul class="pagination">
+        {% if courses.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ courses.previous_page_number }}">Previous</a></li>
+        {% endif %}
+        {% for num in courses.paginator.page_range %}
+          <li class="page-item {% if courses.number == num %}active{% endif %}">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+        {% endfor %}
+        {% if courses.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ courses.next_page_number }}">Next</a></li>
+        {% endif %}
+      </ul>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
